@@ -10,7 +10,8 @@
     ['audio/sfx/merci.mp3',         'a.btn[href*="helloasso.com"]'],
     ['audio/sfx/hiii.mp3',          '.nav-links a[href="#live"]'],
     ['audio/sfx/aouh.mp3',          '.sfx-mj, .sfx-aouh'],
-    ['audio/sfx/hey.mp3',           '.hero-buttons a[href="#live"]']
+    ['audio/sfx/hey.mp3',           '.hero-buttons a[href="#live"]'],
+    ['audio/sfx/nathan-basse.mp3',  '.sfx-nathan']
   ];
   var hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var AC = window.AudioContext || window.webkitAudioContext;
