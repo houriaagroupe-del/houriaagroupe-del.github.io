@@ -1585,3 +1585,9 @@ footer p {
 .nav-logo-svg { display: block; height: 26px; width: auto; overflow: visible; }
 .nav-logo--svg:hover { color: #F5D98B; }
 @media (max-width: 640px) { .nav-logo-svg { height: 18px; } }
+
+/* Contact sans décor yin-yang ; piste Party sonore */
+.contact-inner { grid-template-columns: 1fr; }
+.contact-deco, .yin-yang-deco { display: none !important; }
+.sfx-party { cursor: pointer; }
+.contact-inner > div { max-width: 660px; }
