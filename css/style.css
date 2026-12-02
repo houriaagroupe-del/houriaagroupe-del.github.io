@@ -1519,3 +1519,57 @@ footer p {
   .hero-mass span, .hero-grain { animation: none !important; }
   .hero-logo path, .hero-logo ellipse { stroke-dasharray: none; stroke-dashoffset: 0; }
 }
+
+/* ===== HERO v3 : sans grain, nuages mouvants, mot vivant ===== */
+.hero-grain { display: none !important; }
+.hero { background: #070605; }
+.hero-mass { inset: -20%; animation: massSpin 90s linear infinite; }
+.hero-mass span { mix-blend-mode: screen; will-change: transform, opacity; border-radius: 0; }
+/* chaque nuage = plusieurs halos décalés → forme irrégulière qui se déforme en tournant */
+.hero-mass .m1 { width: 70vmax; height: 52vmax; left: 4%; top: 14%;
+  background: radial-gradient(38% 46% at 38% 50%, rgba(214,160,70,.34), transparent 70%),
+              radial-gradient(30% 34% at 66% 40%, rgba(201,150,63,.22), transparent 72%),
+              radial-gradient(26% 30% at 52% 70%, rgba(255,214,150,.12), transparent 70%);
+  animation: c1 19s ease-in-out infinite alternate, breathe 7s ease-in-out infinite alternate; }
+.hero-mass .m2 { width: 60vmax; height: 66vmax; right: -4%; top: 0%;
+  background: radial-gradient(40% 36% at 45% 42%, rgba(150,60,40,.32), transparent 70%),
+              radial-gradient(28% 34% at 62% 64%, rgba(196,110,52,.22), transparent 72%);
+  animation: c2 24s ease-in-out infinite alternate, breathe 9s ease-in-out -3s infinite alternate; }
+.hero-mass .m3 { width: 50vmax; height: 38vmax; left: 28%; bottom: 4%;
+  background: radial-gradient(36% 40% at 50% 50%, rgba(245,228,200,.16), transparent 70%),
+              radial-gradient(24% 28% at 30% 38%, rgba(245,228,200,.10), transparent 70%);
+  animation: c3 16s ease-in-out infinite alternate, breathe 6s ease-in-out -2s infinite alternate; }
+.hero-mass .m4 { width: 44vmax; height: 56vmax; left: -8%; bottom: 0%;
+  background: radial-gradient(40% 44% at 50% 50%, rgba(110,34,44,.36), transparent 72%),
+              radial-gradient(26% 30% at 66% 32%, rgba(160,70,50,.18), transparent 70%);
+  animation: c4 27s ease-in-out infinite alternate, breathe 11s ease-in-out -5s infinite alternate; }
+.hero-mass .m5 { width: 36vmax; height: 30vmax; left: 46%; top: 6%;
+  background: radial-gradient(42% 46% at 50% 50%, rgba(232,186,96,.24), transparent 70%);
+  animation: c5 14s ease-in-out infinite alternate, breathe 5s ease-in-out -1s infinite alternate; }
+.hero-mass .m6 { width: 40vmax; height: 34vmax; right: 10%; bottom: 8%;
+  background: radial-gradient(40% 40% at 45% 55%, rgba(120,72,120,.16), transparent 70%),
+              radial-gradient(26% 30% at 62% 38%, rgba(201,150,63,.14), transparent 70%);
+  animation: c6 21s ease-in-out infinite alternate, breathe 8s ease-in-out -4s infinite alternate; }
+@keyframes massSpin { to { transform: translate3d(var(--mx,0px), var(--my,0px), 0) rotate(360deg); } }
+@keyframes breathe { from { opacity: .7; } to { opacity: 1; } }
+@keyframes c1 { 0% { transform: translate(0,0) rotate(0) scale(1); } 50% { transform: translate(18vw,-8vh) rotate(55deg) scale(1.2); } 100% { transform: translate(6vw,14vh) rotate(-30deg) scale(.88); } }
+@keyframes c2 { 0% { transform: translate(0,0) rotate(0) scale(1.05); } 50% { transform: translate(-22vw,14vh) rotate(-70deg) scale(.82); } 100% { transform: translate(-8vw,-10vh) rotate(35deg) scale(1.22); } }
+@keyframes c3 { 0% { transform: translate(0,0) rotate(0) scale(.9); } 50% { transform: translate(-16vw,-18vh) rotate(40deg) scale(1.3); } 100% { transform: translate(14vw,-6vh) rotate(-25deg) scale(1); } }
+@keyframes c4 { 0% { transform: translate(0,0) rotate(0); } 100% { transform: translate(28vw,-22vh) rotate(90deg) scale(1.25); } }
+@keyframes c5 { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-20vw,16vh) scale(1.35); } 100% { transform: translate(10vw,22vh) scale(.85); } }
+@keyframes c6 { 0% { transform: translate(0,0) rotate(0) scale(1); } 100% { transform: translate(-24vw,-20vh) rotate(-80deg) scale(1.2); } }
+
+/* le mot respire : légère flottaison par lettre + reflet doré qui passe */
+.hero-logo { animation: logoFloat 9s ease-in-out 2.6s infinite alternate; }
+.hero-logo path, .hero-logo ellipse { transform-box: fill-box; transform-origin: 50% 50%;
+  animation: logoDraw 2.2s cubic-bezier(.6,.05,.3,1) forwards, letterFloat 5.5s ease-in-out 2.6s infinite alternate; }
+.hero-logo :nth-child(2) { animation-delay: .12s, 3.1s; } .hero-logo :nth-child(3) { animation-delay: .24s, 2.8s; }
+.hero-logo :nth-child(4) { animation-delay: .36s, 3.6s; } .hero-logo :nth-child(5) { animation-delay: .48s, 3.0s; }
+.hero-logo :nth-child(6) { animation-delay: .6s, 3.4s; }
+@keyframes letterFloat { 0% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2.2px) rotate(-.5deg); } 100% { transform: translateY(1.6px) rotate(.4deg); } }
+@keyframes logoFloat { 0% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 22px rgba(201,150,63,.14)); }
+  100% { transform: translateY(-6px) scale(1.012); filter: drop-shadow(0 0 40px rgba(201,150,63,.30)); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-mass, .hero-logo { animation: none !important; }
+  .hero-logo path, .hero-logo ellipse { animation: none !important; }
+}
