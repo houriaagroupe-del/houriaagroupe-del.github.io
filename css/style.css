@@ -1573,3 +1573,15 @@ footer p {
   .hero-mass, .hero-logo { animation: none !important; }
   .hero-logo path, .hero-logo ellipse { animation: none !important; }
 }
+
+/* ===== Hero v4 : fond or + blanc uniquement ; logo nav dessiné ===== */
+.hero-mass .m2 { background: radial-gradient(40% 36% at 45% 42%, rgba(176,128,52,.30), transparent 70%),
+                             radial-gradient(28% 34% at 62% 64%, rgba(214,170,90,.20), transparent 72%); }
+.hero-mass .m4 { background: radial-gradient(40% 44% at 50% 50%, rgba(150,108,44,.30), transparent 72%),
+                             radial-gradient(26% 30% at 66% 32%, rgba(240,226,200,.10), transparent 70%); }
+.hero-mass .m6 { background: radial-gradient(40% 40% at 45% 55%, rgba(245,232,210,.12), transparent 70%),
+                             radial-gradient(26% 30% at 62% 38%, rgba(201,150,63,.18), transparent 70%); }
+.nav-logo--svg { display: inline-flex; align-items: center; background: none; -webkit-text-fill-color: initial; color: var(--gold); line-height: 0; }
+.nav-logo-svg { display: block; height: 26px; width: auto; overflow: visible; }
+.nav-logo--svg:hover { color: #F5D98B; }
+@media (max-width: 640px) { .nav-logo-svg { height: 18px; } }
