@@ -1591,3 +1591,18 @@ footer p {
 .contact-deco, .yin-yang-deco { display: none !important; }
 .sfx-party { cursor: pointer; }
 .contact-inner > div { max-width: 660px; }
+
+/* ===== Écran d'entrée ===== */
+.intro { display: none; position: fixed; inset: 0; z-index: 3000; flex-direction: column; align-items: center; justify-content: center; gap: 2.4rem; padding: 2rem;
+  background: radial-gradient(ellipse 60% 50% at 50% 46%, rgba(201,150,63,.12), transparent 70%), rgba(7,6,5,.9); transition: opacity .9s ease; }
+.intro.show { display: flex; }
+.intro.out { opacity: 0; pointer-events: none; }
+.intro-logo { display: block; width: min(72vw, 440px); height: auto; color: #c9963f; overflow: visible; animation: introGlow 3.5s ease-in-out infinite alternate; }
+@keyframes introGlow { from { filter: drop-shadow(0 0 10px rgba(201,150,63,.15)); } to { filter: drop-shadow(0 0 30px rgba(201,150,63,.45)); } }
+.intro-btn { border-color: rgba(201,150,63,.7); color: #f4f1ea; min-width: 180px; justify-content: center; letter-spacing: .3em; }
+.intro-btn:hover, .intro-btn:focus-visible { border-color: var(--gold); color: var(--gold); }
+.intro-hint { font-size: .68rem; letter-spacing: .25em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-top: -1.2rem; }
+html.intro-on, html.intro-on body { overflow: hidden; }
+.hero-content { transition: opacity 1s ease .15s; }
+.intro-on .hero-content { opacity: 0; }
+.intro-on .hero-logo, .intro-on .hero-logo path, .intro-on .hero-logo ellipse { animation-play-state: paused !important; }
