@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=17" />
+  <link rel="stylesheet" href="css/style.css?v=18" />
 </head>
 <body>
 
@@ -88,13 +88,25 @@
       <svg class="hero-logo" viewBox="-6 -8 524 116" role="presentation" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="hShine" gradientUnits="userSpaceOnUse" x1="-400" y1="0" x2="-200" y2="60">
-            <stop offset="0" stop-color="#f4f1ea"/><stop offset=".42" stop-color="#f4f1ea"/>
-            <stop offset=".5" stop-color="#e2be78"/><stop offset=".58" stop-color="#f4f1ea"/><stop offset="1" stop-color="#f4f1ea"/>
+            <stop offset="0" stop-color="#f4f1ea" stop-opacity="0"/><stop offset=".42" stop-color="#f4f1ea" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#e2be78" stop-opacity=".95"/><stop offset=".58" stop-color="#f4f1ea" stop-opacity="0"/><stop offset="1" stop-color="#f4f1ea" stop-opacity="0"/>
             <animate attributeName="x1" values="-400;620;620" keyTimes="0;.4;1" dur="8s" begin="2.8s" repeatCount="indefinite"/>
             <animate attributeName="x2" values="-200;820;820" keyTimes="0;.4;1" dur="8s" begin="2.8s" repeatCount="indefinite"/>
           </linearGradient>
+          <linearGradient id="hTips" gradientUnits="userSpaceOnUse" x1="0" y1="-6" x2="0" y2="106">
+            <stop offset="0" stop-color="#d9ac5c"/><stop offset=".2" stop-color="#f4f1ea"/>
+            <stop offset=".78" stop-color="#f4f1ea"/><stop offset="1" stop-color="#c9963f"/>
+          </linearGradient>
         </defs>
-        <g fill="none" stroke="url(#hShine)" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+        <g fill="none" stroke="url(#hTips)" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+          <path pathLength="1" d="M0 0V100M68.6 0V100M0 51H68.6"/>
+          <ellipse pathLength="1" stroke-linecap="round" cx="134.6" cy="50" rx="45.4" ry="51.2"/>
+          <path pathLength="1" d="M195.7 0V64.1A33.95 33.95 0 0 0 263.6 64.1V0"/>
+          <path pathLength="1" d="M284.9 100V0H302.2A34.9 34.9 0 0 1 302.2 69.8H284.9M315.6 69.8L341.2 100"/>
+          <path pathLength="1" d="M368.2 0V100"/>
+          <path pathLength="1" d="M386.4 100L426.4 0L467 100M430.2 100L470.9 0L511.6 100M393.4 82.6H504.5"/>
+        </g>
+        <g class="shine-layer" fill="none" stroke="url(#hShine)" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
           <path pathLength="1" d="M0 0V100M68.6 0V100M0 51H68.6"/>
           <ellipse pathLength="1" stroke-linecap="round" cx="134.6" cy="50" rx="45.4" ry="51.2"/>
           <path pathLength="1" d="M195.7 0V64.1A33.95 33.95 0 0 0 263.6 64.1V0"/>
