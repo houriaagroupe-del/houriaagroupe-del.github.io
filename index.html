@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=14" />
+  <link rel="stylesheet" href="css/style.css?v=15" />
 </head>
 <body>
 
@@ -82,10 +82,21 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero" id="hero">
-    <div class="hero-bg-lines"></div>
-    <div class="hero-glow"></div>
+    <div class="hero-mass" aria-hidden="true"><span class="m1"></span><span class="m2"></span><span class="m3"></span><span class="m4"></span></div>
+    <div class="hero-grain" aria-hidden="true"></div>
     <div class="hero-content">
-      <h1 class="hero-name">HOURIAA</h1>
+      <h1 class="hero-name"><span class="sr-only">HOURIAA</span>
+      <svg class="hero-logo" viewBox="-6 -8 524 116" role="presentation" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12">
+          <path pathLength="1" d="M0 0V100M68.6 0V100M0 51H68.6"/>
+          <ellipse pathLength="1" stroke-linecap="round" cx="134.6" cy="50" rx="45.4" ry="51.2"/>
+          <path pathLength="1" d="M195.7 0V64.1A33.95 33.95 0 0 0 263.6 64.1V0"/>
+          <path pathLength="1" d="M284.9 100V0H302.2A34.9 34.9 0 0 1 302.2 69.8H284.9M315.6 69.8L341.2 100"/>
+          <path pathLength="1" d="M368.2 0V100"/>
+          <path pathLength="1" d="M386.4 100L426.4 0L467 100M430.2 100L470.9 0L511.6 100M393.4 82.6H504.5"/>
+        </g>
+      </svg>
+      </h1>
       <p class="hero-subtitle">Auteure &nbsp;·&nbsp; Compositrice &nbsp;·&nbsp; Interprète</p>
       <div class="hero-buttons">
         <a href="https://open.spotify.com/intl-fr/artist/2ti1WK89JMdxVSBC00odyk" target="_blank" rel="noopener" class="btn btn-primary">
@@ -95,10 +106,6 @@
         <a href="#live" class="btn btn-outline">Concerts</a>
         <a href="#soutenir" class="btn btn-outline">Soutenir l'album</a>
       </div>
-    </div>
-    <div class="hero-scroll-hint">
-      <span>Défiler</span>
-      <div class="scroll-line"></div>
     </div>
   </section>
 
@@ -825,6 +832,19 @@
     }, { threshold: 0.4 });
 
     sections.forEach(s => sectionObserver.observe(s));
+  </script>
+  <script>
+    /* Hero : la masse suit légèrement la souris (desktop) */
+    (function () {
+      var hero = document.getElementById('hero'), mass = hero && hero.querySelector('.hero-mass');
+      if (!mass || !window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var raf = 0, x = 0, y = 0;
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        x = ((e.clientX - r.left) / r.width - 0.5) * 50; y = ((e.clientY - r.top) / r.height - 0.5) * 36;
+        if (!raf) raf = requestAnimationFrame(function () { mass.style.setProperty('--mx', x + 'px'); mass.style.setProperty('--my', y + 'px'); raf = 0; });
+      });
+    })();
   </script>
 </body>
 </html>
