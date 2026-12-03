@@ -71,6 +71,8 @@
       var seen = false;
       try { seen = !!sessionStorage.getItem('houriaa_intro'); } catch (e) {}
       if (seen || location.hash) { var i = document.getElementById('intro'); i.parentNode.removeChild(i); return; }
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.scrollTo(0, 0);
       document.documentElement.classList.add('intro-on');
       document.getElementById('intro').classList.add('show');
     })();
@@ -880,6 +882,7 @@
       btn.focus({ preventScroll: true });
       btn.addEventListener('click', function () {
         try { sessionStorage.setItem('houriaa_intro', '1'); } catch (e) {}
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         document.documentElement.classList.remove('intro-on');
         intro.classList.add('out');
         setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 900);
