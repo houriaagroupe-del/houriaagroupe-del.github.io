@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20" />
+  <link rel="stylesheet" href="css/style.css?v=21" />
 </head>
 <body>
   <!-- ===== ÉCRAN D'ENTRÉE (débloque le son) ===== -->
@@ -166,7 +166,7 @@
               Originaire de Toulouse, HOURIAA est une artiste de pop urbaine mêlant rap et chant. Autrice, compositrice et interprète, elle développe un univers singulier porté par des textes bruts et une forte identité scénique.
             </p>
             <p>
-              Inspirée par Diam's, Zaho et <span class="sfx-mj">Michael Jackson</span>, Houriaa construit un univers sans filtre, où chaque morceau est une part d'elle-même.
+              Inspirée par <span class="sfx-diams">Diam's</span>, Zaho et <span class="sfx-mj">Michael Jackson</span>, Houriaa construit un univers sans filtre, où chaque morceau est une part d'elle-même.
             </p>
             <p>
               Son ambition n'est pas de ressembler aux autres, mais de créer quelque chose d'unique, qui donne envie à son public de se dire&nbsp;: «&nbsp;Cette artiste a quelque chose que les autres n'ont pas.&nbsp;»
@@ -211,14 +211,14 @@
       <div class="press fade-in">
         <h3 class="sub-title">Presse</h3>
         <div class="press-grid">
-          <figure class="press-card">
+          <a class="press-card press-card--link" href="https://www.opus-musiques.fr/la-double-voix-dhouriaa/" target="_blank" rel="noopener">
             <blockquote>«&nbsp;Double claque&nbsp;: un flow rap rythmé, un phrasé précis mais aussi une voix solaire et vibrante.&nbsp;»</blockquote>
-            <figcaption>Opus — le webzine musical toulousain</figcaption>
-          </figure>
-          <figure class="press-card">
+            <figcaption>Opus — le webzine musical toulousain · 2023 <span aria-hidden="true">→</span></figcaption>
+          </a>
+          <a class="press-card press-card--link" href="https://www.opus-musiques.fr/la-double-voix-dhouriaa/" target="_blank" rel="noopener">
             <blockquote>«&nbsp;Houriaa fait partie de ces pépites à suivre de près.&nbsp;»</blockquote>
-            <figcaption>Opus — le webzine musical toulousain</figcaption>
-          </figure>
+            <figcaption>Opus — le webzine musical toulousain · 2023 <span aria-hidden="true">→</span></figcaption>
+          </a>
           <a class="press-card press-card--link" href="https://www.ladepeche.fr/2022/09/29/houriaa-victorieuse-du-tremplin-en-concert-samedi-10701063.php" target="_blank" rel="noopener">
             <blockquote>Muret. Houriaa, victorieuse du Tremplin</blockquote>
             <figcaption>La Dépêche du Midi · 2022 <span aria-hidden="true">→</span></figcaption>
@@ -576,16 +576,22 @@
       <h2 class="section-title fade-in">Vidéos</h2>
       <div class="section-rule fade-in"></div>
 
-      <!-- Résidence novembre 2026 -->
-      <div class="residence-featured fade-in">
-        <div class="residence-video">
-          <video src="videos/web/residence_v7.mp4" poster="images/posters/residence_v7.jpg" controls preload="none" playsinline></video>
-        </div>
-        <div class="residence-info">
-          <span class="video-badge">Nouveau</span>
-          <h3 class="video-featured-title">Résidence scénique</h3>
-          <p class="residence-date">Novembre 2026</p>
-          <p class="residence-text">Extraits de la résidence scénique de novembre 2026, montés en medley.</p>
+      <!-- Image scénique -->
+      <div class="scenic fade-in">
+        <h3 class="videos-sub-title">Image scénique</h3>
+        <div class="scenic-row">
+          <figure class="scenic-item scenic-item--wide">
+            <video src="videos/web/etoile_rose_finale.mp4" poster="images/posters/etoile_rose_finale.jpg" controls preload="none" playsinline></video>
+            <figcaption>Finale de l'Étoile Rose<span>25.11.2026 · Flashback Café</span></figcaption>
+          </figure>
+          <figure class="scenic-item scenic-item--tall">
+            <video src="videos/web/scenique_foule.mp4" poster="images/posters/scenique_foule.jpg" controls preload="none" playsinline></video>
+            <figcaption>Dans la foule</figcaption>
+          </figure>
+          <figure class="scenic-item scenic-item--45">
+            <video src="videos/web/zenith_party_v1.mp4" poster="images/posters/zenith_party_v1.jpg" controls preload="none" playsinline></video>
+            <figcaption>Zénith de Toulouse<span>15.11.2026 · La Capsule</span></figcaption>
+          </figure>
         </div>
       </div>
 
@@ -889,6 +895,6 @@
       });
     })();
   </script>
-  <script src="js/sfx.js?v=3" defer></script>
+  <script src="js/sfx.js?v=4" defer></script>
 </body>
 </html>

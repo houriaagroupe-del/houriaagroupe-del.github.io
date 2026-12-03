@@ -11,7 +11,8 @@
     ['audio/sfx/hiii.mp3',          '.nav-links a[href="#live"]'],
     ['audio/sfx/aouh.mp3',          '.sfx-mj, .sfx-aouh'],
     ['audio/sfx/hey.mp3',           '.hero-buttons a[href="#live"]'],
-    ['audio/sfx/nathan-basse.mp3',  '.sfx-nathan']
+    ['audio/sfx/nathan-basse.mp3',  '.sfx-nathan'],
+    ['audio/sfx/diamant-brut.mp3',  '.sfx-diams']
   ];
   var hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var AC = window.AudioContext || window.webkitAudioContext;
